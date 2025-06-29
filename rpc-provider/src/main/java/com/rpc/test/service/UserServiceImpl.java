@@ -1,0 +1,17 @@
+package com.rpc.test.service;
+
+import com.rpc.test.model.User;
+
+/**
+ * @author QianXiang
+ * @version 1.0
+ * @description: TODO
+ * @date 2025/6/29 20:06
+ */
+public class UserServiceImpl implements UserService{
+    @Override
+    public int print(User user) {
+        System.out.println(user.getName() + " ---- " + "UserServiceImpl");
+        return 1;
+    }
+}

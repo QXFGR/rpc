@@ -1,0 +1,23 @@
+2025.6.28日
+第一个版本rpc框架：
+使用 socket + jdk 序列化工具(ObjectInputStream/ObjectOutputStream) 完成远程调用
+同时服务端采用了线程池，可以循环利用线程，但是服务端只能注册一个服务，后续更新服务注册过程
+  bug 在调用getMethod方法时，没有传入第二个参数  request.getTypes()  ，导致报错方法找不到
+     Method method = service.getClass().
+               getMethod(request.getMethodName(),request.getTypes());
+
+2025.6.29日
+第二个版本rpc框架：
+1.增加了自定义协议 ProtocolMessage 前17个字节为固定字段，包含
+    魔数 1byte  版本 1byte  序列化器 1byte  消息类型（请求 / 响应） 1byte  状态 1byte
+    请求 id  8byte  消息体长度  4byte
+后面紧跟着消息 RpcRequest / RpcResponse
+
+bug 由于自定义协议里面包含子类 Header 在执行 objectInputStream.readObject() 时 会出现
+  java.io.WriteAbortedException: writing aborted; java.io.NotSerializableException错误
+  解决  ProtocolMessage 与 Header 都需要  implements Serializable 接口，保证序列化正常进行
+
+2.加入 本地注册中心 LocalRegistry (但此时还是使用 socket + jdk序列化工具)
+
+3.加入netty作为通信框架
+todo 加入序列化器、注册中心、负载均衡等等等等、、、、
