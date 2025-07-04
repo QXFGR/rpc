@@ -7,6 +7,8 @@ import com.rpc.test.model.RpcRequest;
 import com.rpc.test.client.SocketRpcClient;
 import com.rpc.test.protocol.ProtocolConstant;
 import com.rpc.test.protocol.ProtocolMessage;
+import com.rpc.test.protocol.ProtocolMessageTypeEnum;
+import com.rpc.test.serializer.SerializerEnum;
 
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
@@ -42,8 +44,8 @@ public class RpcClientProxy implements InvocationHandler {
         ProtocolMessage.Header header = new ProtocolMessage.Header();
         header.setMagic(ProtocolConstant.PROTOCOL_MAGIC);
         header.setVersion(ProtocolConstant.PROTOCOL_VERSION);
-        header.setSerializer((byte) 1);
-        header.setType((byte) 1);
+        header.setSerializer(SerializerEnum.JSON.getKey());
+        header.setType((byte) ProtocolMessageTypeEnum.REQUEST.getKey());
         // 生成全局请求 ID
         header.setRequestId(IdUtil.getSnowflakeNextId());
 

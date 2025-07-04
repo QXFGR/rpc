@@ -20,4 +20,22 @@ bug 由于自定义协议里面包含子类 Header 在执行 objectInputStream.r
 2.加入 本地注册中心 LocalRegistry (但此时还是使用 socket + jdk序列化工具)
 
 3.加入netty作为通信框架
-todo 加入序列化器、注册中心、负载均衡等等等等、、、、
+
+
+2025.7.4日
+1.加入 消息编解码器 jdk序列化器 以及序列化工厂
+bug 在解码器里面 没有加入 读消息体的部分，导致反序列化找不到内容
+    io.netty.channel.DefaultChannelPipeline onUnhandledInboundException
+    警告: An exceptionCaught() event was fired, and it reached at the tail of
+    the pipeline. It usually means the last handler in the pipeline did not
+    handle the exception.
+    解决 加入 byteBuf.readBytes(bodyBytes);
+
+2.加入 spi 加载器 实现动态加载  加入json序列化
+bug UserService 返回类型是 int  RpcResponse 中 dataType 为 Integer
+    在使用json序列化时，导致错误 因为 fastjson 可以读出基本数据类型，不用转化
+   java.lang.ClassCastException: class java.lang.Integer cannot be cast
+   to class com.alibaba.fastjson.JSONObject
+   解决 UserService 返回类型修改 为 Integer
+
+todo 加入注册中心、负载均衡等等等等、、、、

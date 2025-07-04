@@ -43,6 +43,7 @@ public class WorkThread implements Runnable{
                             "-->调用方法：" + method.getName());
             Object invoke = method.invoke(service, request.getArgs());
 
+            // 如果利用 socket 需要将 RpcResponse 改为 ProtocolMessage
             objectOutputStream.writeObject(RpcResponse.success(invoke));
             objectOutputStream.flush();
 

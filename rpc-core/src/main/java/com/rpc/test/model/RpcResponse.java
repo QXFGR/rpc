@@ -1,6 +1,8 @@
 package com.rpc.test.model;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
 
@@ -11,6 +13,8 @@ import java.io.Serializable;
  * @date 2025/6/28 18:30
  */
 @Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class RpcResponse<T> implements Serializable {
 
     private Integer status;
@@ -18,6 +22,9 @@ public class RpcResponse<T> implements Serializable {
     private String message;
 
     private T data;
+
+    // 在json序列化时有可能用到
+    private Class<?> dataType;
 
     public static <T> RpcResponse<T> success(T data){
         RpcResponse<T> response = new RpcResponse<>();

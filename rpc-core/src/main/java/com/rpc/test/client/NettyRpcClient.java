@@ -52,9 +52,10 @@ public class NettyRpcClient implements RpcClient{
             // （这个在hanlder中设置）
             // AttributeKey是，线程隔离的，不会由线程安全问题。
             // 实际上不应通过阻塞，可通过回调函数
-            AttributeKey<RpcResponse> key = AttributeKey.valueOf("RPCResponse");
-            RpcResponse response = channel.attr(key).get();
-            return response;
+
+            AttributeKey<ProtocolMessage> key = AttributeKey.valueOf("message");
+            ProtocolMessage protocolMessage = channel.attr(key).get();
+            return (RpcResponse)protocolMessage.getBody();
 
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
