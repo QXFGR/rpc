@@ -2,6 +2,9 @@ package com.rpc.test;
 
 import com.rpc.test.model.ServiceMetaInfo;
 import com.rpc.test.registry.LocalRegistry;
+import com.rpc.test.registry.NacosRegistry;
+import com.rpc.test.registry.RegistryConstant;
+import com.rpc.test.registry.RegistryFactory;
 import com.rpc.test.server.NettyRpcServer;
 import com.rpc.test.server.RpcServer;
 import com.rpc.test.server.SocketRpcServer;
@@ -9,6 +12,8 @@ import com.rpc.test.service.HelloService;
 import com.rpc.test.service.HelloServiceImpl;
 import com.rpc.test.service.UserService;
 import com.rpc.test.service.UserServiceImpl;
+
+import java.net.InetSocketAddress;
 
 /**
  * @author QianXiang
@@ -28,6 +33,7 @@ public class TestServer {
 
         LocalRegistry.registry(helloServiceMetaInfo);
         LocalRegistry.registry(userServiceMetaInfo);
+        RegistryFactory.getInstance(RegistryConstant.NACOS).registry(userServiceMetaInfo.getServiceName(),new InetSocketAddress("localhost",9000));
 
         // SocketRpcServer rpcServer = new SocketRpcServer();
         RpcServer rpcServer = new NettyRpcServer();

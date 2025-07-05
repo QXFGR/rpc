@@ -10,8 +10,8 @@ import com.rpc.test.model.User;
  */
 public class UserServiceImpl implements UserService{
     @Override
-    public Integer print(User user) {
+    public User print(User user) {
         System.out.println(user.getName() + " ---- " + "UserServiceImpl");
-        return 1;
+        return user;
     }
 }

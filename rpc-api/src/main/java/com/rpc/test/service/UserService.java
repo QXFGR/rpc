@@ -4,6 +4,6 @@ import com.rpc.test.model.User;
 
 public interface UserService {
 
-    Integer print(User user);
+    User print(User user);
 
 }

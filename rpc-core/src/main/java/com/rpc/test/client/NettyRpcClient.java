@@ -3,6 +3,10 @@ package com.rpc.test.client;
 import com.rpc.test.model.RpcRequest;
 import com.rpc.test.model.RpcResponse;
 import com.rpc.test.protocol.ProtocolMessage;
+import com.rpc.test.registry.NacosRegistry;
+import com.rpc.test.registry.Registry;
+import com.rpc.test.registry.RegistryConstant;
+import com.rpc.test.registry.RegistryFactory;
 import io.netty.bootstrap.Bootstrap;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelFuture;
@@ -10,6 +14,8 @@ import io.netty.channel.EventLoopGroup;
 import io.netty.channel.nio.NioEventLoopGroup;
 import io.netty.channel.socket.nio.NioSocketChannel;
 import io.netty.util.AttributeKey;
+
+import java.net.InetSocketAddress;
 
 /**
  * @author QianXiang
@@ -43,7 +49,10 @@ public class NettyRpcClient implements RpcClient{
     @Override
     public RpcResponse sendRequest(ProtocolMessage<RpcRequest> message) {
         try {
-            ChannelFuture channelFuture  = bootstrap.connect(host, port).sync();
+
+            InetSocketAddress inetSocketAddress = RegistryFactory.getInstance(RegistryConstant.NACOS).serviceDiscovery(message.getBody().getInterfaceName());
+
+            ChannelFuture channelFuture  = bootstrap.connect(inetSocketAddress.getAddress(), inetSocketAddress.getPort()).sync();
             Channel channel = channelFuture.channel();
             channel.writeAndFlush(message);
             channel.closeFuture().sync();

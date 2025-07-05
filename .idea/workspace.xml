@@ -4,19 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1674af59-c5c4-416f-b9ac-8a0fd8617419" name="Changes" comment="rpc框架搭建，集成netty">
+    <list default="true" id="1674af59-c5c4-416f-b9ac-8a0fd8617419" name="Changes" comment="1.加入消息编解码器&#10;2.加入spi 加载机制&#10;3.加入序列化器&#10;同时记录了遇到的bug">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/record.txt" beforeDir="false" afterPath="$PROJECT_DIR$/record.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc-api/src/main/java/com/rpc/test/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-api/src/main/java/com/rpc/test/service/UserService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc-consumer/src/main/java/com/rpc/test/TestClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-consumer/src/main/java/com/rpc/test/TestClient.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/rpc-core/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/client/NettyClientHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/client/NettyClientHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/client/NettyClientInitializer.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/client/NettyClientInitializer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/client/NettyRpcClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/client/NettyRpcClient.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/model/RpcRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/model/RpcRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/model/RpcResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/model/RpcResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/proxy/RpcClientProxy.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/proxy/RpcClientProxy.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/server/NettyRPCServerHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/server/NettyRPCServerHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/server/NettyServerInitializer.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/server/NettyServerInitializer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/server/WorkThread.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/server/WorkThread.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc-provider/src/main/java/com/rpc/test/TestServer.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-provider/src/main/java/com/rpc/test/TestServer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc-provider/src/main/java/com/rpc/test/service/UserServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-provider/src/main/java/com/rpc/test/service/UserServiceImpl.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,9 +22,9 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Interface" />
         <option value="AnnotationType" />
         <option value="Enum" />
+        <option value="Interface" />
         <option value="Class" />
       </list>
     </option>
@@ -68,7 +64,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "WebServerToolWindowFactoryState": "false",
     "jdk.selected.JAVA_MODULE": "1.8",
-    "last_opened_file_path": "D:/javaProject/rpc/yu-rpc--",
+    "last_opened_file_path": "D:/javaProject/myRpc/rpc-core/src/main/resources/META-INF/myRpc/system",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -84,15 +80,17 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\javaProject\myRpc\rpc-core\src\main\resources\META-INF\myRpc\system" />
       <recent name="D:\javaProject\myRpc\rpc-core\src\main\java\com\rpc\test\server" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="com.rpc.test.registry" />
       <recent name="com.rpc.test.proxy" />
       <recent name="com.rpc.test.server" />
       <recent name="com.rpc.test.model" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.TestClient">
+  <component name="RunManager" selected="Application.TestServer">
     <configuration name="SpiLoader" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="com.rpc.test.spi.SpiLoader" />
       <module name="rpc-core" />
@@ -147,8 +145,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.TestClient" />
         <item itemvalue="Application.TestServer" />
+        <item itemvalue="Application.TestClient" />
         <item itemvalue="Application.SpiLoader" />
       </list>
     </recent_temporary>

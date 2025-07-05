@@ -29,8 +29,8 @@ public class TestClient {
         for(int i = 0;i < 10;i++){
             Thread.sleep(2000);
             user.setName("测试" + i);
-            int print = userService.print(user);
-            System.out.println(print);
+            User print = userService.print(user);
+            System.out.println(print.getName());
         }
 
     }

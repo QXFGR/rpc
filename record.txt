@@ -38,4 +38,10 @@ bug UserService 返回类型是 int  RpcResponse 中 dataType 为 Integer
    to class com.alibaba.fastjson.JSONObject
    解决 UserService 返回类型修改 为 Integer
 
-todo 加入注册中心、负载均衡等等等等、、、、
+
+2025.7.5日
+1.加入注册中心，利用spi机制加载，目前实现了 nacos
+
+2.将测试接口返回值转为对象，不仅仅是基本数据类型，测试没问题，成功运行
+
+todo 加入负载均衡等等等等、、、、
