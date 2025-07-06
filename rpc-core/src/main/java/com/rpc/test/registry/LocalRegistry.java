@@ -8,7 +8,7 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * @author QianXiang
  * @version 1.0
- * @description: 本地注册中心 LocalRegitry
+ * @description: 本地注册中心 LocalRegistry
  * @date 2025/6/29 19:44
  */
 public class LocalRegistry {
@@ -17,17 +17,13 @@ public class LocalRegistry {
 
     /**
      * 注册服务
-     *
-     * @param serviceMetaInfo
      */
-    public static void registry(ServiceMetaInfo serviceMetaInfo){
-        map.put(serviceMetaInfo.getServiceName(),serviceMetaInfo.getClazz());
+    public static void registry(String serviceName,Object clazz){
+        map.put(serviceName,clazz);
     }
 
     /**
-     * 注册服务
-     *
-     * @param serviceName
+     * 获取服务
      */
     public static Object get(String serviceName){
         return map.get(serviceName);
@@ -35,8 +31,6 @@ public class LocalRegistry {
 
     /**
      * 删除服务
-     *
-     * @param serviceName
      */
     public static void remove(String serviceName) {
         map.remove(serviceName);

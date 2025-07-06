@@ -1,10 +1,17 @@
 package com.rpc.test.registry;
 
+import com.rpc.test.model.ServiceMetaInfo;
+
 import java.net.InetSocketAddress;
+import java.util.List;
 
 public interface Registry {
 
-    void registry(String serviceName, InetSocketAddress address);
+    void init(String ip,Integer port);
 
-    InetSocketAddress serviceDiscovery(String serviceName);
+    void registry(ServiceMetaInfo serviceMetaInfo);
+
+    List<ServiceMetaInfo> serviceDiscovery(String serviceName);
+
+    void destroy();
 }

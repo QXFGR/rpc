@@ -4,9 +4,12 @@ import com.alibaba.nacos.api.exception.NacosException;
 import com.alibaba.nacos.api.naming.NamingFactory;
 import com.alibaba.nacos.api.naming.NamingService;
 import com.alibaba.nacos.api.naming.pojo.Instance;
+import com.rpc.test.model.ServiceMetaInfo;
 
-import java.net.InetSocketAddress;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * @author QianXiang
@@ -16,35 +19,66 @@ import java.util.List;
  */
 public class NacosRegistry implements Registry{
 
-    private static final String SERVER_ADDR = "120.55.79.221:8848";
+    private  String SERVER_ADDR;
 
     private static NamingService namingService = null;
 
-    static {
+    private final Set<String> localRegisterSet = new HashSet<>();
+
+
+    @Override
+    public void init(String ip,Integer port) {
         try {
+            SERVER_ADDR = ip + ":" + port;
+            System.out.println(SERVER_ADDR);
             namingService = NamingFactory.createNamingService(SERVER_ADDR);
         } catch (NacosException e) {
-            e.printStackTrace();
+            throw new RuntimeException(e);
         }
     }
 
     @Override
-    public void registry(String serviceName, InetSocketAddress address){
+    public void registry(ServiceMetaInfo serviceMetaInfo){
         try {
-            namingService.registerInstance(serviceName,address.getHostName(),address.getPort());
+            namingService.registerInstance(serviceMetaInfo.getServiceName(),
+                    serviceMetaInfo.getServiceHost(),serviceMetaInfo.getServicePort());
+            localRegisterSet.add(serviceMetaInfo.getServiceName());
         } catch (NacosException e) {
             throw new RuntimeException(e);
         }
     }
 
     @Override
-    public InetSocketAddress serviceDiscovery(String serviceName){
+    public List<ServiceMetaInfo> serviceDiscovery(String serviceName){
         try {
             List<Instance> instances = namingService.getAllInstances(serviceName);
-            Instance instance = instances.get(0);
-            return new InetSocketAddress(instance.getIp(),instance.getPort());
+            return instances.stream()
+                    .filter(Instance::isEnabled)
+                    .filter(Instance::isHealthy)
+                    .map(instance -> {
+                        ServiceMetaInfo info = new ServiceMetaInfo();
+                        info.setServiceName(instance.getServiceName());
+                        info.setServiceHost(instance.getIp());
+                        info.setServicePort(instance.getPort());
+                        return info;
+                    })
+                    .collect(Collectors.toList());
         } catch (NacosException e) {
             throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public void destroy() {
+        String[] parts = SERVER_ADDR.split(":");
+        String ip = parts[0];
+        int port = Integer.parseInt(parts[1]);
+        for(String key : localRegisterSet){
+            try {
+                namingService.deregisterInstance(key, ip, port);
+            } catch (NacosException e) {
+                throw new RuntimeException(e);
+            }
         }
     }
 

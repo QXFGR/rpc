@@ -1,10 +1,9 @@
 package com.rpc.test.spi;
 
 import cn.hutool.core.io.resource.ResourceUtil;
+import com.rpc.test.loadbalancer.LoadBalancer;
+import com.rpc.test.registry.Registry;
 import com.rpc.test.serializer.Serializer;
-import com.rpc.test.serializer.SerializerEnum;
-import com.rpc.test.serializer.SerializerFactory;
-
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.URL;
@@ -50,13 +49,13 @@ public class SpiLoader {
     /**
      * 动态加载的类列表
      */
-    private static final List<Class<?>> LOAD_CLASS_LIST = Arrays.asList(Serializer.class);
+    private static final List<Class<?>> LOAD_CLASS_LIST = Arrays.asList(Serializer.class, Registry.class, LoadBalancer.class);
 
     /**
-     * 加载所有类型
+     * 加载所有类型，默认不加载， 直到使用时才加载
      */
     public static void loadAll() {
-        System.out.println("加载所有 SPI");
+        // System.out.println("加载所有 SPI");
         for (Class<?> aClass : LOAD_CLASS_LIST) {
             load(aClass);
         }
@@ -126,11 +125,5 @@ public class SpiLoader {
         }
         loaderMap.put(loadClass.getName(), keyClassMap);
         return keyClassMap;
-    }
-
-    public static void main(String[] args) {
-        loadAll();
-        System.out.println(loaderMap.keySet());
-        System.out.println();
     }
 }

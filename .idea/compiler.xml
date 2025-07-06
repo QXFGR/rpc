@@ -10,8 +10,13 @@
         <module name="rpc-api" />
         <module name="rpc-provider" />
         <module name="rpc-consumer" />
+        <module name="rpc-provider2" />
         <module name="rpc-core" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="rpc-provider (1)" target="1.8" />
+      <module name="rpc-provider (2)" target="1.8" />
+    </bytecodeTargetLevel>
   </component>
 </project>

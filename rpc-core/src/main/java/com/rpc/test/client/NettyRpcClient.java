@@ -1,7 +1,11 @@
 package com.rpc.test.client;
 
+import com.rpc.test.app.RpcApp;
+import com.rpc.test.config.RpcConfig;
+import com.rpc.test.loadbalancer.LoadBalancerFactory;
 import com.rpc.test.model.RpcRequest;
 import com.rpc.test.model.RpcResponse;
+import com.rpc.test.model.ServiceMetaInfo;
 import com.rpc.test.protocol.ProtocolMessage;
 import com.rpc.test.registry.NacosRegistry;
 import com.rpc.test.registry.Registry;
@@ -16,11 +20,12 @@ import io.netty.channel.socket.nio.NioSocketChannel;
 import io.netty.util.AttributeKey;
 
 import java.net.InetSocketAddress;
+import java.util.List;
 
 /**
  * @author QianXiang
  * @version 1.0
- * @description: TODO
+ * @description: NettyRpcClient
  * @date 2025/6/29 21:36
  */
 public class NettyRpcClient implements RpcClient{
@@ -49,10 +54,15 @@ public class NettyRpcClient implements RpcClient{
     @Override
     public RpcResponse sendRequest(ProtocolMessage<RpcRequest> message) {
         try {
+            RpcConfig rpcConfig = RpcApp.getRpcConfig();
+            List<ServiceMetaInfo> serviceMetaInfos = RegistryFactory.getInstance(rpcConfig.getRegistry())
+                    .serviceDiscovery(message.getBody().getInterfaceName());
+            ServiceMetaInfo serviceMetaInfo = LoadBalancerFactory.getInstance(rpcConfig.getLoadBalancer())
+                    .select(serviceMetaInfos);
 
-            InetSocketAddress inetSocketAddress = RegistryFactory.getInstance(RegistryConstant.NACOS).serviceDiscovery(message.getBody().getInterfaceName());
+            // System.out.println("---------------------调用服务端口" + serviceMetaInfo.getServicePort());
 
-            ChannelFuture channelFuture  = bootstrap.connect(inetSocketAddress.getAddress(), inetSocketAddress.getPort()).sync();
+            ChannelFuture channelFuture  = bootstrap.connect(serviceMetaInfo.getServiceHost(), serviceMetaInfo.getServicePort()).sync();
             Channel channel = channelFuture.channel();
             channel.writeAndFlush(message);
             channel.closeFuture().sync();

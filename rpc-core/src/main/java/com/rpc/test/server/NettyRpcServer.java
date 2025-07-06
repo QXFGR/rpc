@@ -17,7 +17,8 @@ public class NettyRpcServer implements RpcServer{
         // netty 服务线程组boss负责建立连接， work负责具体的请求
         NioEventLoopGroup bossGroup = new NioEventLoopGroup();
         NioEventLoopGroup workGroup = new NioEventLoopGroup();
-        System.out.println("Netty服务端启动了...");
+
+        System.out.println("Netty服务端启动了...端口是" + port);
 
         ServerBootstrap serverBootstrap = new ServerBootstrap();
         serverBootstrap.group(bossGroup,workGroup).channel(NioServerSocketChannel.class)

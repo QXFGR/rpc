@@ -19,4 +19,12 @@ public class ServiceMetaInfo {
 
     private Object clazz;
 
+    private String serviceHost;
+
+    private Integer servicePort;
+
+    public ServiceMetaInfo(String serviceName, Object clazz) {
+        this.serviceName = serviceName;
+        this.clazz = clazz;
+    }
 }

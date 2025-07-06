@@ -4,13 +4,22 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1674af59-c5c4-416f-b9ac-8a0fd8617419" name="Changes" comment="1.加入消息编解码器&#10;2.加入spi 加载机制&#10;3.加入序列化器&#10;同时记录了遇到的bug">
+    <list default="true" id="1674af59-c5c4-416f-b9ac-8a0fd8617419" name="Changes" comment="1.加入注册中心&#10;2.将测试接口返回值转为对象">
+      <change afterPath="$PROJECT_DIR$/rpc-provider2/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/record.txt" beforeDir="false" afterPath="$PROJECT_DIR$/record.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/rpc-api/src/main/java/com/rpc/test/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-api/src/main/java/com/rpc/test/service/UserService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/rpc-consumer/src/main/java/com/rpc/test/TestClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-consumer/src/main/java/com/rpc/test/TestClient.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/rpc-core/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/client/NettyRpcClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/client/NettyRpcClient.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/model/ServiceMetaInfo.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/model/ServiceMetaInfo.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/registry/LocalRegistry.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/registry/LocalRegistry.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/registry/NacosRegistry.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/registry/NacosRegistry.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/registry/Registry.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/registry/Registry.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/server/NettyRpcServer.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/server/NettyRpcServer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/spi/SpiLoader.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/spi/SpiLoader.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/rpc-provider/src/main/java/com/rpc/test/TestServer.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-provider/src/main/java/com/rpc/test/TestServer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/rpc-provider/src/main/java/com/rpc/test/service/UserServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-provider/src/main/java/com/rpc/test/service/UserServiceImpl.java" afterDir="false" />
     </list>
@@ -30,6 +39,12 @@
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="PUSH_TAGS">
+      <GitPushTagMode>
+        <option name="argument" value="--follow-tags" />
+        <option name="title" value="Current Branch" />
+      </GitPushTagMode>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="MarkdownSettingsMigration">
@@ -64,7 +79,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "WebServerToolWindowFactoryState": "false",
     "jdk.selected.JAVA_MODULE": "1.8",
-    "last_opened_file_path": "D:/javaProject/myRpc/rpc-core/src/main/resources/META-INF/myRpc/system",
+    "last_opened_file_path": "D:/javaProject/myRpc/rpc-consumer/src/main/resources",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -73,24 +88,28 @@
     "project.structure.last.edited": "Modules",
     "project.structure.proportion": "0.0",
     "project.structure.side.proportion": "0.31070197",
-    "settings.editor.selected.configurable": "MavenSettings",
+    "settings.editor.selected.configurable": "build.tools",
     "spring.configuration.checksum": "53ce2e4dddfbb37b19beebc7824605a6",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\javaProject\myRpc\rpc-consumer\src\main\resources" />
+      <recent name="D:\javaProject\myRpc\rpc-provider2\src\main\java" />
+      <recent name="D:\javaProject\myRpc\rpc-provider2\src\main\resources" />
+      <recent name="D:\javaProject\myRpc" />
       <recent name="D:\javaProject\myRpc\rpc-core\src\main\resources\META-INF\myRpc\system" />
-      <recent name="D:\javaProject\myRpc\rpc-core\src\main\java\com\rpc\test\server" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="com.rpc.test" />
+      <recent name="com.rpc.test.loadbalancer" />
       <recent name="com.rpc.test.registry" />
       <recent name="com.rpc.test.proxy" />
       <recent name="com.rpc.test.server" />
-      <recent name="com.rpc.test.model" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.TestServer">
+  <component name="RunManager" selected="Application.TestClient">
     <configuration name="SpiLoader" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="com.rpc.test.spi.SpiLoader" />
       <module name="rpc-core" />
@@ -130,6 +149,32 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="TestServer2" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.rpc.test.TestServer2" />
+      <module name="rpc-provider" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.rpc.test.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="test.TestServer" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="test.TestServer" />
+      <module name="rpc-provider2" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="test.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration default="true" type="JetRunConfigurationType">
       <module name="myRpc" />
       <method v="2">
@@ -145,8 +190,10 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.TestServer" />
         <item itemvalue="Application.TestClient" />
+        <item itemvalue="Application.TestServer" />
+        <item itemvalue="Application.test.TestServer" />
+        <item itemvalue="Application.TestServer2" />
         <item itemvalue="Application.SpiLoader" />
       </list>
     </recent_temporary>
@@ -165,6 +212,7 @@
       <workItem from="1751164400791" duration="6869000" />
       <workItem from="1751193055266" duration="11928000" />
       <workItem from="1751628841968" duration="9098000" />
+      <workItem from="1751789099761" duration="10205000" />
     </task>
     <task id="LOCAL-00001" summary="rpc框架搭建，集成netty">
       <created>1751206757113</created>
@@ -173,7 +221,14 @@
       <option name="project" value="LOCAL" />
       <updated>1751206757113</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="1.加入注册中心&#10;2.将测试接口返回值转为对象">
+      <created>1751721623162</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1751721623162</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -204,7 +259,8 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="rpc框架搭建，集成netty" />
-    <option name="LAST_COMMIT_MESSAGE" value="rpc框架搭建，集成netty" />
+    <MESSAGE value="1.加入注册中心&#10;2.将测试接口返回值转为对象" />
+    <option name="LAST_COMMIT_MESSAGE" value="1.加入注册中心&#10;2.将测试接口返回值转为对象" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

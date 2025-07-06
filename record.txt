@@ -44,4 +44,21 @@ bug UserService 返回类型是 int  RpcResponse 中 dataType 为 Integer
 
 2.将测试接口返回值转为对象，不仅仅是基本数据类型，测试没问题，成功运行
 
-todo 加入负载均衡等等等等、、、、
+
+2025.7.6日
+1.加入负载均衡，利用spi机制加载，目前实现了 random 随机、roundRobin 轮询
+    bug 或者说 思路问题
+    (1) 负载均衡不应该放在 注册中心 中使用，应该在客户端使用
+        错误点  下面这一行代码放在了 NacosRegistry 中使用
+        Instance instance = LoadBalancerFactory.getInstance(LoadBalancerConstant.RANDOM).select(instances);
+
+    (2) 注册中心接口 相关参数 应该与服务相关，不应该和nacos中的对象有关
+        错误点  下面这一行代码放在了 注册中心接口 中使用
+        List<Instance> serviceDiscovery(String serviceName);
+
+2.修改整体逻辑，封装性更好，加入服务端、客户端bootstrap，rpcApp
+  以及相应的一些配置读取，可以不用修改代码直接修改配置信息
+
+3.加入 服务关闭时，自动从注册中心注销服务 钩子
+
+todo 实现服务端自动注册 | 编写springboot-start
