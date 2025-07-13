@@ -11,12 +11,15 @@ import java.io.IOException;
  * @author QianXiang
  * @version 1.0
  * @description: JSONSerializer
+ * 缺点
+ * JSON 进行序列化的额外空间开销比较大，对于大数据量服务这意味着需要巨大的内存和磁盘开销；
+ * JSON 没有类型，像 Java 这种强类型语言，需要通过反射统一解决，性能不会太好。
+ *
+ * 所以传输的数据量要相对较小
  * @date 2025/7/4 21:44
  */
 @NoArgsConstructor
 public class JSONSerializer implements Serializer{
-
-
 
     @Override
     public <T> byte[] serialize(T object) throws IOException {

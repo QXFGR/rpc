@@ -4,24 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1674af59-c5c4-416f-b9ac-8a0fd8617419" name="Changes" comment="1.加入注册中心&#10;2.将测试接口返回值转为对象">
-      <change afterPath="$PROJECT_DIR$/rpc-provider2/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+    <list default="true" id="1674af59-c5c4-416f-b9ac-8a0fd8617419" name="Changes" comment="1.加入负载均衡&#10;2.修改整体逻辑，封装性更好，加入bootstrap，rpcApp以及相应的一些配置读取&#10;3.加入服务关闭时，自动从注册中心注销服务的钩子&#10;4.记录bug">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/record.txt" beforeDir="false" afterPath="$PROJECT_DIR$/record.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/rpc-consumer/src/main/java/com/rpc/test/TestClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-consumer/src/main/java/com/rpc/test/TestClient.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/client/NettyRpcClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/client/NettyRpcClient.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/model/ServiceMetaInfo.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/model/ServiceMetaInfo.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/registry/LocalRegistry.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/registry/LocalRegistry.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/registry/NacosRegistry.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/registry/NacosRegistry.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/registry/Registry.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/registry/Registry.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/server/NettyRpcServer.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/server/NettyRpcServer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/spi/SpiLoader.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/spi/SpiLoader.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/rpc-provider/src/main/java/com/rpc/test/TestServer.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-provider/src/main/java/com/rpc/test/TestServer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/rpc-provider/src/main/java/com/rpc/test/service/UserServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-provider/src/main/java/com/rpc/test/service/UserServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/serializer/JSONSerializer.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/serializer/JSONSerializer.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -73,26 +59,26 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "WebServerToolWindowFactoryState": "false",
-    "jdk.selected.JAVA_MODULE": "1.8",
-    "last_opened_file_path": "D:/javaProject/myRpc/rpc-consumer/src/main/resources",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.31070197",
-    "settings.editor.selected.configurable": "build.tools",
-    "spring.configuration.checksum": "53ce2e4dddfbb37b19beebc7824605a6",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
+    &quot;jdk.selected.JAVA_MODULE&quot;: &quot;1.8&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/javaProject/myRpc/rpc-consumer/src/main/resources&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.31070197&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;MavenSettings&quot;,
+    &quot;spring.configuration.checksum&quot;: &quot;53ce2e4dddfbb37b19beebc7824605a6&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="D:\javaProject\myRpc\rpc-consumer\src\main\resources" />
@@ -212,7 +198,9 @@
       <workItem from="1751164400791" duration="6869000" />
       <workItem from="1751193055266" duration="11928000" />
       <workItem from="1751628841968" duration="9098000" />
-      <workItem from="1751789099761" duration="10205000" />
+      <workItem from="1751789099761" duration="10473000" />
+      <workItem from="1752332402348" duration="1669000" />
+      <workItem from="1752407892094" duration="6172000" />
     </task>
     <task id="LOCAL-00001" summary="rpc框架搭建，集成netty">
       <created>1751206757113</created>
@@ -228,7 +216,14 @@
       <option name="project" value="LOCAL" />
       <updated>1751721623162</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="1.加入负载均衡&#10;2.修改整体逻辑，封装性更好，加入bootstrap，rpcApp以及相应的一些配置读取&#10;3.加入服务关闭时，自动从注册中心注销服务的钩子&#10;4.记录bug">
+      <created>1751799542629</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1751799542629</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -260,7 +255,8 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="rpc框架搭建，集成netty" />
     <MESSAGE value="1.加入注册中心&#10;2.将测试接口返回值转为对象" />
-    <option name="LAST_COMMIT_MESSAGE" value="1.加入注册中心&#10;2.将测试接口返回值转为对象" />
+    <MESSAGE value="1.加入负载均衡&#10;2.修改整体逻辑，封装性更好，加入bootstrap，rpcApp以及相应的一些配置读取&#10;3.加入服务关闭时，自动从注册中心注销服务的钩子&#10;4.记录bug" />
+    <option name="LAST_COMMIT_MESSAGE" value="1.加入负载均衡&#10;2.修改整体逻辑，封装性更好，加入bootstrap，rpcApp以及相应的一些配置读取&#10;3.加入服务关闭时，自动从注册中心注销服务的钩子&#10;4.记录bug" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
