@@ -53,6 +53,10 @@ public class NettyRpcClient implements RpcClient{
     // 你发送request，会立刻返回一个值， 而不是想要的相应的response
     @Override
     public RpcResponse sendRequest(ProtocolMessage<RpcRequest> message) {
+        return doSendRequest(message);
+    }
+
+    public static RpcResponse doSendRequest(ProtocolMessage<RpcRequest> message) {
         try {
             RpcConfig rpcConfig = RpcApp.getRpcConfig();
             List<ServiceMetaInfo> serviceMetaInfos = RegistryFactory.getInstance(rpcConfig.getRegistry())

@@ -61,7 +61,23 @@ bug UserService 返回类型是 int  RpcResponse 中 dataType 为 Integer
 
 3.加入 服务关闭时，自动从注册中心注销服务 钩子
 
-todo 实现服务端自动注册 | 编写springboot-start
+
+2025.7.31日
+1. 实现服务端自动注册 | 消费端自动注入 | 编写springboot-start
+   通过 注解、BeanPostProcessor与反射 实现服务端自动注册
+   通过 注解、BeanPostProcessor与反射 实现消费端自动注入
+   通过 注解、Import与ImportBeanDefinitionRegistrar 实现RPC框架的初始化
+   (这一步是在BeanPostProcessor处理之前)
+    重大bug  *****
+    (1) netty启动是同步等待，导致springboot一直卡住！！！！！改成异步创建即可 !!! 改了两天、、、、
+
+    (2) NettyRPCServerHandler 这个类中通过反射  service.getClass().getMethod  获取到的类对象，不是相应对象的类对象
+        而是java.lang.Class对象，所以在获取方法时，会出现noSuchMethod异常，原因是因为在ProviderBootstrap注册的时候，
+        注册的就是Class<?> beanClass = bean.getClass()对象，而不是当前bean，，所以当再调用一次getClass()的时候，
+        就会获取Class对象的Class对象，即java.lang.Class
+
+            所以在自动注册与调用时，需要注意一下，注册的是什么，以及获取到的是什么******
+
 todo 1重试机制
      2协议部分为了扩展，可以在头部加入 头部体长度，对应于消息体，方便以后；还可以加入无损压缩？
 

@@ -15,6 +15,9 @@
         <module>rpc-provider</module>
         <module>rpc-consumer</module>
         <module>rpc-provider2</module>
+        <module>rpc-springboot-starter</module>
+        <module>rpc-springboot-provider</module>
+        <module>rpc-springboot-consumer</module>
     </modules>
 
     <properties>

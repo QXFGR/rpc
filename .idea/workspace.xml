@@ -1,13 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AnalysisUIOptions">
+    <option name="GROUP_BY_SEVERITY" value="true" />
+  </component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1674af59-c5c4-416f-b9ac-8a0fd8617419" name="Changes" comment="1.加入负载均衡&#10;2.修改整体逻辑，封装性更好，加入bootstrap，rpcApp以及相应的一些配置读取&#10;3.加入服务关闭时，自动从注册中心注销服务的钩子&#10;4.记录bug">
+    <list default="true" id="1674af59-c5c4-416f-b9ac-8a0fd8617419" name="Changes" comment="1.在record中加入最近的总结与思考&#10;2.更新todo">
+      <change afterPath="$PROJECT_DIR$/rpc-springboot-provider/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/rpc-springboot-starter/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/record.txt" beforeDir="false" afterPath="$PROJECT_DIR$/record.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/serializer/JSONSerializer.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/serializer/JSONSerializer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc-common/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-common/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc-consumer/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-consumer/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc-core/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/client/NettyRpcClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/client/NettyRpcClient.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/server/NettyRpcServer.java" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-core/src/main/java/com/rpc/test/server/NettyRpcServer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc-provider/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-provider/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc-provider2/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/rpc-provider2/pom.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -17,9 +32,9 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="AnnotationType" />
         <option value="Enum" />
         <option value="Interface" />
+        <option value="AnnotationType" />
         <option value="Class" />
       </list>
     </option>
@@ -59,56 +74,47 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
-    &quot;jdk.selected.JAVA_MODULE&quot;: &quot;1.8&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/javaProject/myRpc/rpc-consumer/src/main/resources&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.31070197&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;MavenSettings&quot;,
-    &quot;spring.configuration.checksum&quot;: &quot;53ce2e4dddfbb37b19beebc7824605a6&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "WebServerToolWindowFactoryState": "false",
+    "jdk.selected.JAVA_MODULE": "17",
+    "last_opened_file_path": "D:/javaProject/myRpc",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.2039135",
+    "project.structure.side.proportion": "0.31070197",
+    "settings.editor.selected.configurable": "project.kotlinCompiler",
+    "spring.configuration.checksum": "eae9a7c5eef85b34ee6332f5c50fe1ff",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\javaProject\myRpc" />
+      <recent name="D:\javaProject\myRpc\rpc-springboot-provider\src\main\resources" />
       <recent name="D:\javaProject\myRpc\rpc-consumer\src\main\resources" />
       <recent name="D:\javaProject\myRpc\rpc-provider2\src\main\java" />
       <recent name="D:\javaProject\myRpc\rpc-provider2\src\main\resources" />
-      <recent name="D:\javaProject\myRpc" />
-      <recent name="D:\javaProject\myRpc\rpc-core\src\main\resources\META-INF\myRpc\system" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="com.rpc.test.bootstrap" />
+      <recent name="com.rpc.test.annotation" />
       <recent name="com.rpc.test" />
       <recent name="com.rpc.test.loadbalancer" />
       <recent name="com.rpc.test.registry" />
-      <recent name="com.rpc.test.proxy" />
-      <recent name="com.rpc.test.server" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.TestClient">
-    <configuration name="SpiLoader" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="com.rpc.test.spi.SpiLoader" />
-      <module name="rpc-core" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="com.rpc.test.spi.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
+  <component name="RunManager" selected="Spring Boot.MyRpcApplication111">
     <configuration name="TestClient" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="com.rpc.test.TestClient" />
       <module name="rpc-consumer" />
@@ -135,32 +141,6 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="TestServer2" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="com.rpc.test.TestServer2" />
-      <module name="rpc-provider" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="com.rpc.test.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="test.TestServer" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="test.TestServer" />
-      <module name="rpc-provider2" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="test.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <configuration default="true" type="JetRunConfigurationType">
       <module name="myRpc" />
       <method v="2">
@@ -174,13 +154,63 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="MyRpcApplication (2)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
+      <module name="rpc-springboot-provider (1)" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.rpc.test.MyRpcApplication" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.rpc.test.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MyRpcApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
+      <option name="ALTERNATIVE_JRE_PATH" value="1.8" />
+      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
+      <module name="rpc-springboot-provider" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.rpc.test.MyRpcApplication" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.rpc.test.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MyRpcApplication111" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true">
+      <option name="ALTERNATIVE_JRE_PATH" value="1.8" />
+      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
+      <module name="rpc-springboot-consumer" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.rpc.test.MyRpcApplication" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.rpc.test.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <list>
+      <item itemvalue="Application.TestClient" />
+      <item itemvalue="Application.TestServer" />
+      <item itemvalue="Spring Boot.MyRpcApplication" />
+      <item itemvalue="Spring Boot.MyRpcApplication (2)" />
+      <item itemvalue="Spring Boot.MyRpcApplication111" />
+    </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Spring Boot.MyRpcApplication111" />
+        <item itemvalue="Spring Boot.MyRpcApplication" />
         <item itemvalue="Application.TestClient" />
         <item itemvalue="Application.TestServer" />
-        <item itemvalue="Application.test.TestServer" />
-        <item itemvalue="Application.TestServer2" />
-        <item itemvalue="Application.SpiLoader" />
+        <item itemvalue="Spring Boot.MyRpcApplication" />
       </list>
     </recent_temporary>
   </component>
@@ -200,7 +230,12 @@
       <workItem from="1751628841968" duration="9098000" />
       <workItem from="1751789099761" duration="10473000" />
       <workItem from="1752332402348" duration="1669000" />
-      <workItem from="1752407892094" duration="6172000" />
+      <workItem from="1752407892094" duration="6292000" />
+      <workItem from="1753018549177" duration="1785000" />
+      <workItem from="1753841807994" duration="10960000" />
+      <workItem from="1753873605916" duration="1496000" />
+      <workItem from="1753926943677" duration="4247000" />
+      <workItem from="1753958254367" duration="12484000" />
     </task>
     <task id="LOCAL-00001" summary="rpc框架搭建，集成netty">
       <created>1751206757113</created>
@@ -223,7 +258,14 @@
       <option name="project" value="LOCAL" />
       <updated>1751799542629</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="1.在record中加入最近的总结与思考&#10;2.更新todo">
+      <created>1752414158995</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1752414158995</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -256,21 +298,107 @@
     <MESSAGE value="rpc框架搭建，集成netty" />
     <MESSAGE value="1.加入注册中心&#10;2.将测试接口返回值转为对象" />
     <MESSAGE value="1.加入负载均衡&#10;2.修改整体逻辑，封装性更好，加入bootstrap，rpcApp以及相应的一些配置读取&#10;3.加入服务关闭时，自动从注册中心注销服务的钩子&#10;4.记录bug" />
-    <option name="LAST_COMMIT_MESSAGE" value="1.加入负载均衡&#10;2.修改整体逻辑，封装性更好，加入bootstrap，rpcApp以及相应的一些配置读取&#10;3.加入服务关闭时，自动从注册中心注销服务的钩子&#10;4.记录bug" />
+    <MESSAGE value="1.在record中加入最近的总结与思考&#10;2.更新todo" />
+    <option name="LAST_COMMIT_MESSAGE" value="1.在record中加入最近的总结与思考&#10;2.更新todo" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
-        <breakpoint enabled="true" type="java-exception">
+        <breakpoint type="java-exception">
           <properties class="java.io.EOFException" package="java.io" />
           <option name="timeStamp" value="4" />
         </breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
+        <line-breakpoint type="java-line">
           <url>jar://$PROJECT_DIR$/../../jdk17/lib/src.zip!/java.base/java/io/InputStream.java</url>
           <line>292</line>
           <option name="timeStamp" value="9" />
         </line-breakpoint>
+        <line-breakpoint type="java-line">
+          <url>jar://$PROJECT_DIR$/../../maven-repo/com/alibaba/nacos/nacos-client/1.3.0/nacos-client-1.3.0.jar!/com/alibaba/nacos/client/naming/NacosNamingService.class</url>
+          <line>56</line>
+          <option name="timeStamp" value="17" />
+        </line-breakpoint>
+        <line-breakpoint type="java-line">
+          <url>jar://$PROJECT_DIR$/../../maven-repo/com/alibaba/nacos/nacos-client/1.3.0/nacos-client-1.3.0.jar!/com/alibaba/nacos/client/naming/utils/InitUtils.class</url>
+          <line>28</line>
+          <option name="timeStamp" value="19" />
+        </line-breakpoint>
+        <line-breakpoint type="java-line">
+          <url>jar://$PROJECT_DIR$/../../maven-repo/com/alibaba/nacos/nacos-client/1.1.4/nacos-client-1.1.4.jar!/com/alibaba/nacos/client/naming/NacosNamingService.class</url>
+          <line>58</line>
+          <option name="timeStamp" value="22" />
+        </line-breakpoint>
+        <line-breakpoint type="java-line">
+          <url>jar://$PROJECT_DIR$/../../maven-repo/com/alibaba/nacos/nacos-client/1.1.4/nacos-client-1.1.4.jar!/com/alibaba/nacos/client/utils/TemplateUtils.class</url>
+          <line>27</line>
+          <option name="timeStamp" value="24" />
+        </line-breakpoint>
+        <line-breakpoint type="java-line">
+          <url>jar://$PROJECT_DIR$/../../maven-repo/com/alibaba/nacos/nacos-client/1.1.4/nacos-client-1.1.4.jar!/com/alibaba/nacos/client/naming/utils/InitUtils.class</url>
+          <line>27</line>
+          <option name="timeStamp" value="25" />
+        </line-breakpoint>
+        <line-breakpoint type="java-line">
+          <url>jar://$PROJECT_DIR$/../../maven-repo/com/alibaba/nacos/nacos-api/1.3.0/nacos-api-1.3.0-sources.jar!/com/alibaba/nacos/api/naming/NamingFactory.java</url>
+          <line>33</line>
+          <option name="timeStamp" value="28" />
+        </line-breakpoint>
+        <line-breakpoint type="java-line">
+          <url>jar://$PROJECT_DIR$/../../Java/src.zip!/com/sun/org/apache/xerces/internal/impl/XMLDocumentScannerImpl.java</url>
+          <line>1410</line>
+          <option name="timeStamp" value="29" />
+        </line-breakpoint>
+        <line-breakpoint type="java-line">
+          <url>jar://$PROJECT_DIR$/../../Java/src.zip!/com/sun/org/apache/xerces/internal/impl/XMLEntityScanner.java</url>
+          <line>1925</line>
+          <option name="timeStamp" value="30" />
+        </line-breakpoint>
+        <line-breakpoint type="java-line">
+          <url>jar://$PROJECT_DIR$/../../jdk17/lib/src.zip!/java.xml/com/sun/org/apache/xerces/internal/impl/XMLEntityManager.java</url>
+          <line>639</line>
+          <option name="timeStamp" value="32" />
+        </line-breakpoint>
+        <line-breakpoint type="java-line">
+          <url>jar://$PROJECT_DIR$/../../maven-repo/org/springframework/spring-context/5.2.5.RELEASE/spring-context-5.2.5.RELEASE-sources.jar!/org/springframework/context/support/PostProcessorRegistrationDelegate.java</url>
+          <line>190</line>
+          <option name="timeStamp" value="36" />
+        </line-breakpoint>
+        <line-breakpoint type="java-line">
+          <url>jar://$PROJECT_DIR$/../../maven-repo/org/springframework/spring-beans/5.2.5.RELEASE/spring-beans-5.2.5.RELEASE-sources.jar!/org/springframework/beans/factory/support/AbstractAutowireCapableBeanFactory.java</url>
+          <line>1799</line>
+          <option name="timeStamp" value="37" />
+        </line-breakpoint>
+        <line-breakpoint type="java-line">
+          <url>jar://$PROJECT_DIR$/../../maven-repo/org/springframework/spring-beans/5.2.5.RELEASE/spring-beans-5.2.5.RELEASE-sources.jar!/org/springframework/beans/factory/support/AbstractAutowireCapableBeanFactory.java</url>
+          <line>594</line>
+          <option name="timeStamp" value="38" />
+        </line-breakpoint>
+        <line-breakpoint type="java-line">
+          <url>jar://$PROJECT_DIR$/../../maven-repo/org/springframework/spring-beans/5.2.5.RELEASE/spring-beans-5.2.5.RELEASE-sources.jar!/org/springframework/beans/factory/support/AbstractAutowireCapableBeanFactory.java</url>
+          <line>516</line>
+          <option name="timeStamp" value="39" />
+        </line-breakpoint>
+        <line-breakpoint type="java-line">
+          <url>jar://$PROJECT_DIR$/../../maven-repo/org/springframework/spring-beans/5.2.5.RELEASE/spring-beans-5.2.5.RELEASE-sources.jar!/org/springframework/beans/factory/support/AbstractBeanFactory.java</url>
+          <line>322</line>
+          <option name="timeStamp" value="40" />
+        </line-breakpoint>
+        <line-breakpoint type="java-line">
+          <url>jar://$PROJECT_DIR$/../../maven-repo/org/springframework/spring-beans/5.2.5.RELEASE/spring-beans-5.2.5.RELEASE-sources.jar!/org/springframework/beans/factory/support/DefaultSingletonBeanRegistry.java</url>
+          <line>221</line>
+          <option name="timeStamp" value="41" />
+        </line-breakpoint>
+        <line-breakpoint type="java-line">
+          <url>jar://$PROJECT_DIR$/../../maven-repo/org/springframework/spring-beans/5.2.5.RELEASE/spring-beans-5.2.5.RELEASE-sources.jar!/org/springframework/beans/factory/support/AbstractBeanFactory.java</url>
+          <line>320</line>
+          <option name="timeStamp" value="42" />
+        </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
+    <pin-to-top-manager>
+      <pinned-members>
+        <PinnedItemInfo parentTag="java.util.LinkedHashMap$Entry" memberName="value" />
+      </pinned-members>
+    </pin-to-top-manager>
   </component>
 </project>
