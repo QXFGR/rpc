@@ -205,15 +205,18 @@ public class AdaptiveLoadBalancer implements LoadBalancer {
         long now = System.currentTimeMillis();
         metricsMap.entrySet().removeIf(entry -> {
             ServiceMetrics metrics = entry.getValue();
-            // 如果指标超过重置间隔且有调用记录，重置指标
+            // 如果指标超过重置间隔
             if (now - metrics.lastUpdateTime > METRICS_RESET_INTERVAL) {
+                // 如果有调用记录，重置指标但保留条目
                 if (metrics.totalCalls.get() > 0) {
                     metrics.reset();
                     metrics.lastUpdateTime = now;
+                    return false; // 保留条目
                 }
-                return false;
+                // 如果没有调用记录且已过期，移除条目（防止内存泄漏）
+                return true; // 移除条目
             }
-            return false;
+            return false; // 保留未过期的条目
         });
     }
 
