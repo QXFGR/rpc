@@ -12,4 +12,6 @@ public interface LoadBalancerConstant {
 
     String RANDOM = "random";
 
+    String ADAPTIVE = "adaptive";
+
 }

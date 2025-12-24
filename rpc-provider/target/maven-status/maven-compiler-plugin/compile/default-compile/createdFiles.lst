@@ -1,0 +1,3 @@
+com/rpc/test/TestServer.class
+com/rpc/test/service/HelloServiceImpl.class
+com/rpc/test/service/UserServiceImpl.class

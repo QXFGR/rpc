@@ -1,0 +1,6 @@
+com/rpc/test/bootstrap/ProviderBootstrap.class
+com/rpc/test/annotation/EnableMyRpc.class
+com/rpc/test/bootstrap/RpcInitBootstrap.class
+com/rpc/test/bootstrap/ConsumerBootstrap.class
+com/rpc/test/annotation/MyRpcReference.class
+com/rpc/test/annotation/MyRpcService.class
