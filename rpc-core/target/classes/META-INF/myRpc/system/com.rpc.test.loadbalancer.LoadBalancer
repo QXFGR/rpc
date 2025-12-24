@@ -1,3 +1,0 @@
-random=com.rpc.test.loadbalancer.RandomLoadBalancer
-roundRobin=com.rpc.test.loadbalancer.RoundRobinLoadBalancer
-adaptive=com.rpc.test.loadbalancer.AdaptiveLoadBalancer

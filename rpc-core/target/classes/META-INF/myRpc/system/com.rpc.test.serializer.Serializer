@@ -1,2 +1,0 @@
-jdk=com.rpc.test.serializer.JDKSerializer
-json=com.rpc.test.serializer.JSONSerializer

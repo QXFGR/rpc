@@ -16,6 +16,7 @@
 - 提供基于 Socket 和 Netty 的两种通信方式。
 - 使用 Java 序列化机制传输请求和响应。
 - 支持服务本地注册与发现。
+- 支持多种负载均衡策略：随机、轮询、自适应（基于性能指标动态调整权重）。
 
 ## 使用说明
 
@@ -79,6 +80,13 @@ public class TestClient {
 #### 注册中心
 
 - `LocalRegistry`：本地服务注册中心，管理服务名称与实例的映射。
+
+#### 负载均衡
+
+- `LoadBalancer`：负载均衡器接口，定义 `select` 方法。
+- `RandomLoadBalancer`：随机负载均衡策略。
+- `RoundRobinLoadBalancer`：轮询负载均衡策略。
+- `AdaptiveLoadBalancer`：自适应负载均衡策略，根据服务节点的性能指标（响应时间、成功率）动态调整权重，实现智能流量分配。
 
 ## 扩展性
 

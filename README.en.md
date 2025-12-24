@@ -16,6 +16,7 @@ This is an implementation of a Remote Procedure Call (RPC) framework based on Ja
 - Provides two communication methods based on Socket and Netty.
 - Uses Java serialization mechanisms to transmit requests and responses.
 - Supports local service registration and discovery.
+- Supports multiple load balancing strategies: random, round-robin, and adaptive (dynamically adjusts weights based on performance metrics).
 
 ## Usage Instructions
 
@@ -79,6 +80,13 @@ public class TestClient {
 #### Registry
 
 - `LocalRegistry`: Local service registry managing mappings between service names and instances.
+
+#### Load Balancing
+
+- `LoadBalancer`: Load balancer interface defining the `select` method.
+- `RandomLoadBalancer`: Random load balancing strategy.
+- `RoundRobinLoadBalancer`: Round-robin load balancing strategy.
+- `AdaptiveLoadBalancer`: Adaptive load balancing strategy that dynamically adjusts weights based on service node performance metrics (response time, success rate) for intelligent traffic distribution.
 
 ## Extensibility
 

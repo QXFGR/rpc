@@ -151,11 +151,12 @@ public class AdaptiveLoadBalancer implements LoadBalancer {
         double baseWeight = 10.0;
         
         // 成功率系数：成功率越高，系数越接近1
-        // 成功率 < 80% 时开始降权
+        // 成功率 < 90% 时开始降权
         double successRate = metrics.getSuccessRate();
         double successRateFactor = 1.0;
-        if (successRate < 0.8) {
-            successRateFactor = successRate / 0.8;
+        if (successRate < 0.9) {
+            // 成功率每降低10%，权重降低更多
+            successRateFactor = Math.pow(successRate / 0.9, 2);
         }
 
         // 响应时间系数：响应时间越短，系数越接近1
@@ -163,8 +164,8 @@ public class AdaptiveLoadBalancer implements LoadBalancer {
         double avgResponseTime = metrics.getAverageResponseTime();
         double responseTimeFactor = 1.0;
         if (avgResponseTime > 100) {
-            // 响应时间每增加100ms，降低10%权重
-            responseTimeFactor = 1.0 / (1 + (avgResponseTime - 100) / 1000);
+            // 响应时间每增加100ms，显著降低权重
+            responseTimeFactor = 100.0 / avgResponseTime;
         }
 
         // 计算最终权重
